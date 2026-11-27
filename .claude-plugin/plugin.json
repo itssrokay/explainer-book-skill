@@ -1,0 +1,8 @@
+{
+  "name": "system-book",
+  "version": "1.0.0",
+  "description": "Write a complete narrative technical book about your own application, grounded in read-only evidence from its codebase, Splunk, Grafana and Kubernetes/OpenShift pods.",
+  "author": { "name": "itssrokay" },
+  "license": "MIT",
+  "keywords": ["book", "devops", "sre", "jvm", "kubernetes", "openshift", "observability", "documentation"]
+}

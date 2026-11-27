@@ -1,0 +1,4 @@
+.DS_Store
+# Books generated with this skill contain internal evidence — keep them out of this public repo
+book/
+**/evidence/redaction-map.md

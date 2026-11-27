@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Optional single-file HTML edition. The agent converts each manuscript chapter
+     from Markdown to HTML itself and places it inside <main>, one <section> per chapter.
+     No build step and no network needed. Print to PDF from a browser (A4). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<style>
+  @page { size: A4; margin: 22mm 20mm 24mm; }
+  :root { --ink:#1d1d1f; --muted:#5f6368; --rule:#d9d9de; --accent:#2f5d8a; --box:#f5f7fa; }
+  body { font: 11pt/1.55 Georgia, "Times New Roman", serif; color: var(--ink); max-width: 46em; margin: 0 auto; padding: 2em 1em; }
+  h1, h2, h3 { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.25; }
+  h1 { font-size: 1.9em; margin-top: 0; }
+  h2 { font-size: 1.15em; color: var(--muted); font-weight: 500; }
+  section.chapter { break-before: page; }
+  section.tldr { break-before: page; border-top: 3px solid var(--accent); padding-top: .5em; }
+  code, pre { font: 9.5pt/1.45 "SF Mono", Menlo, Consolas, monospace; }
+  pre { background: var(--box); padding: .8em 1em; overflow-x: auto; border-left: 3px solid var(--rule); }
+  aside.box { background: var(--box); border-left: 4px solid var(--accent); padding: .6em 1em; margin: 1.2em 0; }
+  aside.box > strong:first-child { font-family: sans-serif; display: block; margin-bottom: .3em; }
+  figure { margin: 1.5em 0; break-inside: avoid; }
+  figure svg, figure img { max-width: 100%; height: auto; }
+  figcaption { font-size: .9em; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: .92em; margin: 1em 0; }
+  th, td { border-bottom: 1px solid var(--rule); padding: .35em .5em; text-align: left; vertical-align: top; }
+  .tier1::before { content: "Safe to run · "; font-weight: bold; }
+  .tier2::before { content: "Ask first · "; font-weight: bold; }
+  .tier3::before { content: "Owner-run only · "; font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+  <!-- <section class="chapter" id="ch01"> ... </section> -->
+  <!-- <section class="tldr" id="ch01-tldr"> ... </section> -->
+</main>
+</body>
+</html>

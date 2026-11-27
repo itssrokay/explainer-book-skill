@@ -1,0 +1,11 @@
+{
+  "name": "system-book",
+  "owner": { "name": "itssrokay" },
+  "plugins": [
+    {
+      "name": "system-book",
+      "source": "./",
+      "description": "Write a complete narrative technical book about your own application from read-only evidence."
+    }
+  ]
+}
