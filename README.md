@@ -72,10 +72,10 @@ To share it with a team, copy it into `<repo>/.claude/skills/` instead.
 .claude-plugin/              plugin + marketplace manifests
 skills/explainer-book/
 ├── SKILL.md
-├── references/              plain-words, editorial compass, safety, evidence playbooks,
+├── references/              plain-words, topic mapping, editorial compass, safety, evidence playbooks,
 │                            architecture, chapter patterns, figures
-├── domain-packs/            _template.md + jvm-native-memory.md (add packs per topic)
-└── templates/               book-state, bible, word list, evidence log, source ledger,
+├── domain-packs/            _template.md + jvm-memory-kubernetes.md (add packs per topic)
+└── templates/               book-state, bible, topic map, word list, evidence log, source ledger,
                              chapter, TL;DR, verification report, HTML shell
 ```
 

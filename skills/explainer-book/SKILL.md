@@ -45,7 +45,8 @@ Write `planning/brief.md` with the promise statements in `references/editorial-c
 1. Record available sources in `evidence/sources-available.md` (code, docs, wikis, tickets, logs, metrics, cluster read access, web docs).
 2. **Topic knowledge:** official docs, specifications, source code of the technology, reputable books and papers → `evidence/source-ledger.md` (S##). Check a domain pack in `domain-packs/` if one matches; if none does and the topic is deep, write one first with `domain-packs/_template.md`.
 3. **Context knowledge (if any):** map the codebase/system — parts, boundaries, request or data paths, config, deployment — into `evidence/system-facts.md` with `path:line`. Pull bounded live evidence per `references/evidence-gathering.md`. Each item gets an ID `E###` in `evidence/evidence-log.md` and a sanitized snapshot in `evidence/snapshots/`.
-4. Build the **word list**: for every important part and term, a simple-word name and a one-line plain explanation (`planning/word-list.md`, see `references/plain-words.md`).
+4. Build the **topic map** with `references/topic-mapping.md` → `planning/topic-map.md`. Its misconceptions become chapter puzzles; its mechanisms become traced examples.
+5. Build the **word list**: for every important part and term, a simple-word name and a one-line plain explanation (`planning/word-list.md`, see `references/plain-words.md`).
 
 ### Stage 3 — Find the spine
 Choose the question that carries the whole book, the questions for each part and chapter, and where each gets answered (`planning/question-map.md`). Separate what is known, suggested and unknown. Never invent an answer to make the ending tidy.
@@ -76,5 +77,6 @@ Never copy secrets, tokens, keys, passwords, connection strings, customer or per
 - `references/book-architecture.md` — folders, chapter records, shapes per book type, length.
 - `references/chapter-patterns.md` — chapter anatomy, boxes, evidence packets, exercises, rubric.
 - `references/figures.md` — visual language, cutaways, Mermaid/SVG, captions, alt text.
-- `domain-packs/` — topic packs (`jvm-native-memory.md` example; `_template.md` to make new ones).
-- `templates/` — state, bible, word list, evidence log, source ledger, chapter, TL;DR, verification report, HTML shell.
+- `references/topic-mapping.md` — turn a bare topic name into concepts, mechanisms, misconceptions, signals, decisions and a spine.
+- `domain-packs/` — topic packs (`jvm-memory-kubernetes.md` example; `_template.md` to make new ones).
+- `templates/` — state, bible, topic map, word list, evidence log, source ledger, chapter, TL;DR, verification report, HTML shell.
