@@ -5,7 +5,8 @@ Use these as judgement, not as a checklist to display. Serve one defined reader 
 ## 1. The experience
 The reader should repeatedly feel:
 - "I want to know what happens next."
-- "That explains something that used to confuse me — in *our* system."
+- "That explains something that used to confuse me" (in *our* system, when there is one).
+- "I could explain this to a friend with that picture."
 - "I can now do something I couldn't."
 - "I understand why this decision makes sense."
 - "I can tell when this advice would be wrong."
@@ -53,7 +54,7 @@ Useful flexible pattern: puzzle → prediction → plausible explanation → ref
 - Separate durable principles from version-specific details (JDK 17 vs 21, cgroup v1 vs v2).
 - Use Diátaxis distinctions: explanation, guided learning, how-to, reference. Keep exhaustive flag lists in appendices.
 
-## 6. DevOps judgement
+## 6. Engineering judgement (essential when the topic is operational)
 Recurring questions to return to: Do we know what is running? Can we detect a bad change? Symptom or cause? Can we recover with a rehearsed procedure? Can someone else operate this? Do our signals represent the user's experience? Where is work waiting? Is this sustainable for the team?
 
 At decision points (deploy, alert, scale, limit, recover, investigate) give context, alternatives, benefits, costs, failure modes, evidence required, stop/reverse conditions, and when the recommendation changes. A green pipeline is not user correctness; a small canary is not automatically representative; redeploying an old image doesn't undo data side effects; a restart is a mitigation, not a fix.
@@ -77,7 +78,8 @@ Real readers available? Ask: where did you want to know more, where did attentio
 4. Technical accuracy against code, evidence and docs.
 5. Evidence labels, citations, uncertainty.
 6. Narrative and system continuity (check against the bible).
-7. Figures: accuracy, captions, alt text, colour-independence.
+7. Figures: accuracy, captions, alt text, colour-independence; one labelled cutaway per chapter.
+7a. Simple words: ladder respected, no false simplification (`plain-words.md`).
 8. Exercises, feedback, transfer.
 9. Sentences: rhythm, repetition, filler.
 10. Ending: does it demonstrate the promised transformation?

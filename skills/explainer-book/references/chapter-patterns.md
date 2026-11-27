@@ -2,8 +2,9 @@
 
 ## Anatomy (flexible — vary rhythm between chapters)
 
-1. **Cold open** (150–500 words). A concrete moment in the real system: a panel, a page, a log line, a restart timestamp. One character with a goal and a constraint. Ends on a question.
+1. **Cold open** (150–500 words). A concrete moment — in the context system if there is one, otherwise a realistic labelled scene: a panel, a page, a log line, a restart timestamp. One character with a goal and a constraint. Ends on a question.
 2. **The question, stated plainly.** Searchable technical terms in the heading or subtitle.
+2a. **The big picture** — the chapter's labelled cutaway, explained in simple words before any jargon (`plain-words.md`). Introduce real names in bold once the reader knows what they name.
 3. **Prediction prompt.** "Before reading on: which line on this graph will hit the limit first, and why?"
 4. **First explanation** that is plausible and partly wrong, or incomplete — then evidence that refines it (`E###`).
 5. **Mechanism traced** through this codebase and runtime: starting state → input → steps → state changes → result. Cite `path:line`.
@@ -50,6 +51,8 @@ Every exercise has a reasoned solution in `exercises/solutions.md`, not just an 
 
 ## Rubric for the representative chapter (score 1–5 each, revise anything < 4)
 - Opening creates a specific, wanted question.
+- Every key idea climbs the ladder: picture → simple words → real name → mechanism → precise version.
+- The cutaway alone lets a reader explain the chapter to a friend.
 - Stakes are real and proportional, in this system.
 - Mechanism is traced, not asserted; cites code and evidence.
 - Hidden prerequisites addressed or routed.
@@ -61,4 +64,4 @@ Every exercise has a reasoned solution in `exercises/solutions.md`, not just an 
 - Ends with a reward and a forward pull.
 
 ## Voice
-Second person for guidance, third person for the story, present tense in scenes. Calm, precise, kind; treats the reader as capable. Short sentences for punches, longer for mechanisms. Concrete numbers from this system, units always (MiB vs MB — be consistent, note the difference once).
+Simple words first, precise words second. Second person for guidance, third person for the story, present tense in scenes. Calm, precise, kind; treats the reader as capable. Short sentences for punches, longer for mechanisms. Concrete numbers from the context system (or clearly illustrative ones), units always (MiB vs MB — be consistent, note the difference once).

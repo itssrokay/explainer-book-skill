@@ -3,11 +3,13 @@
 Status (<date>): <stage, chapters drafted / total, words>
 
 ## Brief (one line each)
-- Application: <name, services, namespace/project, repo @ commit>
+- Topic: <name and scope>
+- Book type: how it works | investigation | how to operate/decide
+- Context: <repo @ commit, docs, system/namespace — or none>
 - Central question: <...>
 - Reader: <...>
 - Sharing scope: internal | external
-- People: composite fictional cast on the real system | real names approved by user
+- People: composite fictional cast | real names approved by user
 
 ## Decisions
 - <date> — <decision and reason>

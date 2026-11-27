@@ -14,6 +14,7 @@ book/
 │   ├── capability-map.md      # what the reader can do after each part
 │   ├── dependency-map.md      # concept prerequisites (Mermaid graph)
 │   ├── bible.md               # characters, system facts, names, versions, numbering
+│   ├── word-list.md           # real name ↔ simple-word name ↔ plain explanation
 │   └── figure-plan.md
 ├── evidence/
 │   ├── sources-available.md   # which tools/data were reachable, and which weren't
@@ -26,7 +27,7 @@ book/
 │   ├── 00-front-matter.md     # title, subtitle, description, how to read, prerequisites
 │   ├── 01-<slug>.md … NN-<slug>.md
 │   ├── A-<slug>.md …          # appendices (reference material, field guides)
-│   ├── glossary.md
+│   ├── glossary.md            # real term · simple-word name · precise definition
 │   ├── notes.md               # chapter notes resolving [DOC]/[OBS]/[CODE] tags
 │   └── bibliography.md
 ├── figures/                   # F<chapter>.<n>-<slug>.mmd | .svg
@@ -42,27 +43,42 @@ book/
 - Prior knowledge required (chapter numbers)
 - Change in understanding: before → after
 - Practical outcome (what the reader can now do — read a panel, trace a request, justify a limit)
-- Main example from the real system (evidence IDs, code paths)
+- Main example (context system: evidence IDs, code paths; otherwise the labelled illustrative system)
 - Sources needed (S##)
-- Figures
+- Big labelled picture (cutaway) + other figures
+- Simple-word names introduced
 - Exercise type
 - Transfer question
 - Plants / returns (what it sets up later, what it pays off)
 
-## Default shape (adapt to the subject and evidence)
+## Shapes by book type (adapt to topic and evidence)
 
-| Part | Purpose | Typical content |
-|---|---|---|
-| 0. The page | Hook. The real symptom on a real day; the reader's first question. | Prologue scene, the recurring system diagram, the central question |
-| I. Know the system | What is running, how a request flows, how it's built and deployed | Codebase map, request path, image, JVM flags, limits, environments |
-| II. Read the signals | What each dashboard/log really measures, and what it can't | Metrics definitions, ledgers that disagree, reading a panel, Splunk timelines |
-| III. Follow the evidence | The investigation proper: hypotheses, cheap tests by reading, elimination | Evidence packets, mechanisms traced through code, "the OS underneath" boxes |
-| IV. Decide and recover | Mitigation vs fix, limits, rollout, alerts, runbooks | Decision tables, tradeoffs, recovery in terms of real state |
-| V. Learn and improve | Postmortem, ownership, toil, flow of work | Blameless review, follow-through, what changed for the team |
-| VI. Independence | Final unfamiliar case + worked analysis; whole-system map ("TL;DR chapter") | Capstone scenario, map of every signal and area |
-| Appendices | Reference | Field guide to the team's dashboards, command reference (safe tiers), glossary, OS primer |
+**How it works** (Thing Explainer-like spine — zoom in one big picture at a time)
+| Part | Purpose |
+|---|---|
+| 0. The whole thing | One big cutaway of the entire system/technology in simple words; the question that makes the reader want to open it up |
+| I. The big parts | One chapter per major part: what it does, what it talks to, what happens when it's missing |
+| II. Following one journey | A single request/message/job traced end to end through every part |
+| III. When things go wrong | How each part fails, how you'd notice, what the signals mean |
+| IV. Choices people make | Settings, sizes, tradeoffs; when the usual advice is wrong |
+| V. Putting it together | A new situation the reader explains alone, then a worked answer; the whole map again, now fully labelled with real names |
 
-Length guide: 12–20 chapters plus appendices; 60k–120k words; each chapter 3k–7k words plus a one-page TL;DR. Smaller is fine if the evidence is thin — never pad.
+**Investigation** (one problem carried across the book)
+| Part | Purpose |
+|---|---|
+| 0. The page | The real symptom on a real day; the central question |
+| I. Know the system | What runs, how a request flows, how it's built and deployed |
+| II. Read the signals | What each dashboard/log measures and can't measure |
+| III. Follow the evidence | Hypotheses, elimination by reading, mechanisms traced |
+| IV. Decide and recover | Mitigation vs fix, limits, rollout, alerts, runbooks |
+| V. Learn and improve | Blameless review, follow-through, what changed |
+| VI. Independence | Unfamiliar case + worked analysis; whole-system map |
+
+**How to operate / decide**: organise parts around decisions (prepare → change → watch → respond → improve), each with a big picture of the situation, options and tradeoffs.
+
+All types end with appendices: field guide to the relevant dashboards/tools, safe command reference (tiers), word list + glossary, a primer on the layer underneath (OS, network, runtime) if the topic needs it.
+
+Length guide (default; shorter for narrow topics): 12–20 chapters plus appendices; 60k–120k words; each chapter 3k–7k words plus a one-page TL;DR. Smaller is fine if the evidence is thin — never pad.
 
 ## Instalments
 Write one chapter (or a few short ones) per working session step. After each: update `book-state.md` (done, next), the bible (any new name/number), the question map (answered/opened), and the glossary.

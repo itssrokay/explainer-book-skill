@@ -1,11 +1,11 @@
 {
-  "name": "system-book",
+  "name": "explainer-book",
   "owner": { "name": "itssrokay" },
   "plugins": [
     {
-      "name": "system-book",
+      "name": "explainer-book",
       "source": "./",
-      "description": "Write a complete narrative technical book about your own application from read-only evidence."
+      "description": "Explain any technical topic as a complete book in simple words, grounded in your own systems."
     }
   ]
 }

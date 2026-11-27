@@ -1,74 +1,85 @@
-# system-book
+# explainer-book
 
-An agent skill that writes a **complete, narrative technical book about your own application** — the kind people keep reading — using only evidence that already exists: the codebase, git history, Splunk, Grafana/Prometheus dashboards and Kubernetes/OpenShift pod state.
+An agent skill that turns **a topic name plus whatever context you have** into a complete, book-length explainer that breaks complicated things down into simple words and big labelled pictures.
 
-It never experiments. No builds, no tests, no local labs, no load, no heap dumps or profilers on live pods, no cluster changes. Cheap in-container reads (`/proc/1/status`, `jcmd VM.flags`, NMT summary if already enabled) happen only after you say yes, one at a time.
+> "Write a book on Kafka consumer lag for new joiners. Use our `order-events` repo and the Grafana dashboards."
+> "Explain Kubernetes networking as a book. No context — just make it clear."
+> "Book about how our payment service works, internal only."
 
-Built from the approach behind *Where Did the Memory Go?*: one real problem carried across the book, a puzzle per chapter, mechanisms traced through your code, evidence packets to reason through, "the OS underneath" boxes, a one-page TL;DR after each chapter, and an ending where the reader can finish the investigation alone.
+## How it explains
 
-## What you get
+Every key idea climbs the same ladder:
+
+1. **Picture** — a big labelled cutaway of the whole thing, opened up.
+2. **Simple words** — what it is and what it's for, in everyday language ("the box a program lives in").
+3. **Real name** — introduced once the reader already knows what it names ("people call this a *container*").
+4. **How it works** — the mechanism, step by step.
+5. **More precisely** — exact definitions, edge cases, versions, what the simple version left out.
+6. **In our system** — where it lives in your code, config, logs and dashboards (when you give context).
+
+The simple-words technique is borrowed from Randall Munroe's *Thing Explainer*; the skill uses the method only, not its text or art. Story structure comes from an earlier book, *Where Did the Memory Go?*: one question carried across the book, a puzzle in each chapter, evidence the reader reasons through, and a one-page TL;DR after every chapter.
+
+Book types: **how it works**, **investigation** (one real problem carried to a diagnosis) and **how to operate or decide**.
+
+## Context it can use (read-only)
+
+Codebase and git history, docs, wikis, tickets, Splunk, Grafana/Prometheus, and Kubernetes/OpenShift pod state. If a source is missing, the verification report says so; nothing is faked.
+
+It never experiments: no builds, tests, local labs or load. It never runs expensive or state-changing commands on live systems.
+
+| Tier | Examples | Rule |
+|---|---|---|
+| 1 — allowed | read code, `git log`, `oc get/describe/logs --tail --since`, `oc top`, Splunk searches with a set index and time range, Grafana panel queries | runs without asking |
+| 2 — ask first | `exec cat /proc/1/status`, cgroup files, `jcmd VM.flags`, NMT summary (only if NMT is already enabled) | you approve each command; never on a pod near its memory limit or during an incident |
+| 3 — forbidden | heap dumps, class histograms, profilers, `gdb/strace/perf`, any write/restart/scale/debug, reading Secrets, real-time or `index=*` searches | never runs; the book explains these instead |
+
+Full rules: [`skills/explainer-book/references/evidence-safety.md`](skills/explainer-book/references/evidence-safety.md).
+
+## What it produces
 
 ```
 book/
 ├── book-state.md            # resume point across sessions
-├── planning/                # brief, blueprint, annotated ToC, question map, bible, figures
-├── evidence/                # evidence log (E###), sanitized snapshots, source ledger
-├── manuscript/              # chapters, appendices, glossary, notes, bibliography
-├── figures/                 # Mermaid / SVG sources
+├── planning/                # brief, blueprint, ToC, question map, word list, bible, figure plan
+├── evidence/                # sources, evidence log (E###), sanitized snapshots, source ledger
+├── manuscript/              # chapters + TL;DRs, appendices, glossary (simple ↔ real names), notes
+├── figures/                 # labelled cutaways (SVG) and Mermaid diagrams
 ├── exercises/solutions.md
-└── verification-report.md   # what was observed vs inferred vs illustrative
+└── verification-report.md   # observed vs read in code vs documented vs inferred vs illustrative
 ```
 
 ## Install
 
-The skill lives in `skills/system-book/` and follows the Agent Skills `SKILL.md` format.
-
-**Claude Code — plugin marketplace**
+**Claude Code: plugin marketplace**
 ```
-/plugin marketplace add itssrokay/system-book-skill
-/plugin install system-book@system-book
+/plugin marketplace add itssrokay/explainer-book-skill
+/plugin install explainer-book@explainer-book
 ```
 
-**Claude Code — copy the folder**
+**Claude Code: copy the folder**
 ```
-git clone https://github.com/itssrokay/system-book-skill.git
+git clone https://github.com/itssrokay/explainer-book-skill.git
 mkdir -p ~/.claude/skills
-cp -R system-book-skill/skills/system-book ~/.claude/skills/
+cp -R explainer-book-skill/skills/explainer-book ~/.claude/skills/
 ```
-(or into `<your-repo>/.claude/skills/` to share it with a team)
+To share it with a team, copy it into `<repo>/.claude/skills/` instead.
 
-**Other agents that read `SKILL.md`** (e.g. GitHub Copilot agent skills in `.github/skills/`, Codex in `~/.codex/skills/`): copy `skills/system-book/` into that agent's skills folder. Check your agent's docs for the exact path.
-
-## Use
-
-> Write a book about AMR's native memory growth for new joiners on our team. Namespace `amr-prod`, repo is this one. Internal only.
-
-The agent asks at most four questions (application scope, central question, reader, sharing scope), then reads code, config and dashboards, logs every piece of evidence, proposes the blueprint and ToC, writes a sample chapter, and continues chapter by chapter, saving `book-state.md` so you can stop and resume.
-
-Connect whatever read-only tools your environment has (Splunk, Grafana, Kubernetes/OpenShift CLI or MCP, wiki, tickets). Missing sources are reported, not faked.
-
-## Safety model
-
-See [`skills/system-book/references/evidence-safety.md`](skills/system-book/references/evidence-safety.md).
-
-| Tier | Examples | Rule |
-|---|---|---|
-| 1 — allowed | read code, `git log`, `oc get/describe/logs --tail --since`, `oc top`, bounded Splunk searches, Grafana panel queries | run |
-| 2 — ask first | `exec cat /proc/1/status`, cgroup files, `jcmd VM.flags`, `jcmd VM.native_memory summary` (only if NMT already on) | user approves each, never on a pod near its limit or during an incident |
-| 3 — forbidden | heap dumps, class histograms, `GC.run`, profilers, `gdb/strace/perf`, any write/restart/scale/debug, reading Secrets, real-time or `index=*` Splunk | never run; the book explains them |
-
-Generated books stay out of this repo (`book/` is git-ignored) because they contain internal evidence.
+**Other agents that read `SKILL.md`** (for example GitHub Copilot in `.github/skills/`, Codex in `~/.codex/skills/`): copy `skills/explainer-book/` into that agent's skills folder. Check the agent's docs for the exact path.
 
 ## Layout
 
 ```
-.claude-plugin/          plugin + marketplace manifests
-skills/system-book/
+.claude-plugin/              plugin + marketplace manifests
+skills/explainer-book/
 ├── SKILL.md
-├── references/          editorial compass, safety, evidence playbooks, architecture, chapter patterns, figures
-├── domain-packs/        jvm-native-memory.md (add your own)
-└── templates/           book-state, bible, evidence log, source ledger, chapter, TL;DR, verification report, HTML shell
+├── references/              plain-words, editorial compass, safety, evidence playbooks,
+│                            architecture, chapter patterns, figures
+├── domain-packs/            _template.md + jvm-native-memory.md (add packs per topic)
+└── templates/               book-state, bible, word list, evidence log, source ledger,
+                             chapter, TL;DR, verification report, HTML shell
 ```
+
+Generated books are git-ignored (`book/`) because they may contain internal evidence.
 
 ## License
 MIT

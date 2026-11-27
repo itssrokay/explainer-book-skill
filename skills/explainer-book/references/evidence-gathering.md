@@ -1,6 +1,12 @@
 # Evidence gathering playbooks
 
-Goal: collect a small, sharp body of evidence about the real system that can carry a whole book. Prefer ten pieces of decisive evidence over a thousand log lines. All playbooks obey `evidence-safety.md`.
+Goal: collect a small, sharp body of knowledge and evidence that can carry a whole book. Prefer ten decisive pieces over a thousand log lines. All playbooks obey `evidence-safety.md`. The examples below lean on JVM services on Kubernetes/OpenShift with Splunk and Grafana; adapt names and queries to the topic and the tools actually present.
+
+## Topic knowledge (always)
+- Official documentation for the exact versions in scope; specifications/RFCs; the technology's own source code when docs are vague.
+- Reputable books, papers, engineering blogs of the project maintainers. Log each in `source-ledger.md` with section and access date.
+- For each important part: what it is, what it's for, how it works, limits, common misconceptions → seeds `planning/word-list.md` and any domain pack.
+- With no context system, build examples as clearly labelled illustrations, consistent across the book (one invented service, kept in the bible).
 
 ## The evidence loop
 
@@ -11,7 +17,7 @@ For every question you want the book to answer:
 4. Save a sanitized snapshot `evidence/snapshots/E###-short-name.md` with the exact query, source, time range (absolute, with timezone), when it was run, the trimmed result, and one paragraph: what it shows / does not show.
 5. Update the log: observation, interpretation, confidence, follow-up.
 
-## Codebase
+## Context: codebase
 
 Read in this order:
 1. Build files (`pom.xml`, `build.gradle`): Java release level, frameworks, native-bearing dependencies (Netty, gRPC, compression, JNI, image/PDF libraries, database drivers, Kafka clients, RocksDB, etc.).

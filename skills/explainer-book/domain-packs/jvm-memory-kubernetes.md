@@ -1,4 +1,4 @@
-# Domain pack: Java memory on Kubernetes/OpenShift (native leaks)
+# Domain pack: Java memory on Kubernetes/OpenShift
 
 Use this to check coverage and correctness when the book is about a JVM service whose container memory grows, gets OOMKilled, or disagrees with heap graphs. Verify version-specific details against the JDK the service actually **runs** on (it may compile at one release and run on another, e.g. compile 17 / run 21 — the runtime decides defaults, flags and NMT categories). Cite official docs in the source ledger.
 

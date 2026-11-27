@@ -5,6 +5,7 @@ Figures are part of the explanation. Every substantial figure answers a named qu
 ## Choose by question
 | Question | Figure |
 |---|---|
+| What is this whole thing and what does each part do? | **Labelled cutaway** — one per chapter, simple-word callouts (see `plain-words.md`) |
 | What are the parts and boundaries? | Architecture diagram (the recurring system map) |
 | Who calls whom, in what order? | Sequence diagram |
 | What happened when? | Timeline (restarts, deploys, alerts, panel shapes) |
@@ -24,6 +25,7 @@ Figures are part of the explanation. Every substantial figure answers a named qu
 ## Visual language (keep constant, record in the bible)
 - One colour per memory area / component across the whole book, plus a pattern or label so meaning never depends on colour alone.
 - Solid arrow = request/call; dashed = async/event; dotted = "reads metric from".
+- Callout style: simple-word name in regular weight, real name smaller beneath or in the legend; leader lines thin and straight.
 - Real-system names in monospace; fictional scene elements never in figures of the system.
 - The recurring system diagram evolves: same layout, highlighted changes per chapter.
 
